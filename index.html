@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vaniiii ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="slideshow-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="slide-counter" id="slideCounter">1 / 6</div>
+        <div class="timeline-dots" id="timelineDots"></div>
+        
+        <!-- Hidden audio player -->
+        <!-- <audio id="background-audio" loop muted>
+          <source src="bmg.mp3" type="audio/mpeg">
+        </audio> -->
+
+         <!-- Play button shown initially -->
+        <!-- <button id="mute-btn">🔇</button>
+
+        <div class="hearts-bg" id="heartsBackground"></div> -->
+
+
+        
+        <!-- Slide 1: Welcome -->
+        <div class="slide slide1 active">
+            <h1>Happy Birthday Vaniiii!</h1>
+            <div class="gif-container">
+                <div class="cute-emoji">💖</div>
+            </div>
+            <p><b>dear biharan jii. <b></p>
+            <div class="love-quote"></div>
+        </div>
+        
+        <!-- Slide 2: The First Glance -->
+        <!-- <div class="slide slide2">
+            <h2>Making My Life Better ✨</h2>
+            <div class="gif-container">
+                <div class="cute-emoji">😍</div>
+            </div>
+            <p></p>
+            <div class="photo-container">
+                <div class="photo-slot">
+                    <img src="img1.jpg" alt="">
+                </div>
+                <div class="photo-slot">
+                    <img src="img2.jpg" alt="">
+                </div>
+                 <div class="photo-slot">
+                     <img src="img3.jpg" alt="">
+                </div> -->
+           <!-- </div>
+        </div>
+        -->
+        
+        <!-- Slide 6: Overcoming Together -->
+        <div class="slide slide6">
+            <h2></h2>
+            <div class="gif-container">
+                <div class="cute-emoji">🤝</div>
+            </div>
+            <p>I hope your smile stays this soft and your heart this happy forever...<br>
+                💕</p>
+                <div class="photo-container">
+                <div class="photo-slot">
+                    <img src="img13.jpg" alt="">
+                </div>
+                <div class="photo-slot">
+                    <img src="img14.jpg" alt="">
+                </div>
+                <!-- <div class="photo-slot">
+                    <img src="img15.jpg" alt="Unbreakable bond 💎">
+                </div> -->
+            </div>
+            <!-- <div class="love-quote">"Once again, Happy Birthday Vaniii!" 💝  </div> -->
+        </div>
+        
+        <!-- Slide 7: Little Moments -->
+        <!-- <div class="slide slide7">
+            <h2>Precious Little Moments 🌸</h2>
+            <div class="gif-container">
+                <div class="cute-emoji">☺️</div>
+            </div>
+            <p>It's the precious little moments that make life sparkle ✨ 
+            A shared laugh, a silly joke, a quiet smile.<br>
+            They may seem small, but they hold the biggest pieces of our heart 💕.</p>
+            <div class="photo-container">
+                <div class="photo-slot">
+                    <img src="img16.jpg" alt="">
+                </div>
+                <div class="photo-slot">
+                    <img src="img17.jpg" alt="">
+                </div>
+                <-- <div class="photo-slot">
+                    <img src="img18.jpg" alt="Our Photo">
+                </div> -->
+            <!-- </div>
+        </div> -->
+        <!-- Slide 8: You Are My Everything -->
+        <!-- <div class="slide slide8">
+            <h2></h2>
+            <div class="gif-container">
+                <div class="cute-emoji">🥹</div>
+            </div>
+            <p>Youre the light that brightens my darkest days,
+                the peace that soothes my restless heart,
+                the smile that lifts me when I'm down. You make my life whole in every way.</p>
+            <div class="photo-container">
+                <div class="photo-slot">
+                    <img src="img19.jpg" alt="">
+                </div>
+                <div class="photo-slot">
+                    <img src="img20.jpg" alt="">
+                </div>
+            </div>
+            <div class="love-quote">"In you, I've found my closest truest friend" 💞</div>
+        </div> -->
+        
+        <!-- Slide 9: Forever and Always -->
+        <!-- <div class="slide slide9">
+            <h2>Forever & Always </h2>
+            <div class="gif-container">
+                <div class="cute-emoji">👸</div>
+            </div>
+            <p>You're the one who's tougher than any superhero, smarter than Google! 
+                You handle everything like a boss and still manage to laugh at my nonsense. 
+                I'm so lucky to have you who's strong, fearless, and totally awesome..</p>
+            <div class="photo-container">
+                <div class="photo-slot">
+                    <img src="img21.jpg" alt="💕">
+                </div>
+                <div class="photo-slot">
+                    <img src="img22.jpg" alt="😍">
+                </div>
+                 <div class="photo-slot">
+                    <img src="img23.jpg" alt="✨">
+                </div> -->
+           <!-- </div>
+        </div> 
+         -->
+        <br><br><br>
+        <div class="navigation">
+            <button class="next-btn" onclick="nextSlide()" id="nextButton">Continue the story... 💕</button>
+        </div>
+    </div>
+
+    <script>
+        // const audio = document.getElementById('background-audio');
+        // const muteBtn = document.getElementById('mute-btn');
+        // audio.volume = 0.5;
+        // // audio.muted = false;
+        // // audio.play();
+        // muteBtn.addEventListener('click', () => {
+        //     if (audio.muted) {
+        //         audio.muted = false;
+        //         audio.play();
+        //         muteBtn.textContent = '🔊'; // Sound on
+        //     } else {
+        //         audio.muted = true;
+        //         muteBtn.textContent = '🔇'; // Sound off
+        //     }
+        // });
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        // Button text variations
+        const buttonTexts = [
+
+            "Once again, Happy Birthday Vaniii! 💝  ",
+            "Surprises for you... 💕",
+        ];
+        
+        // Transition effects
+        const transitions = [
+            'slide-transition-fade',
+            'slide-transition-slide', 
+            'slide-transition-zoom',
+            'slide-transition-flip'
+        ];
+        
+        function createTimelineDots() {
+            const container = document.getElementById('timelineDots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 0) dot.classList.add('active');
+                container.appendChild(dot);
+            }
+        }
+        
+        function showSlide(n) {
+            const dots = document.querySelectorAll('.dot');
+            const oldSlide = slides[currentSlide];
+            const transitionClass = transitions[Math.floor(Math.random() * transitions.length)];
+            
+            // Remove active class and add transition
+            oldSlide.classList.remove('active');
+            oldSlide.classList.add(transitionClass);
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = n % totalSlides;
+            
+            setTimeout(() => {
+                // Clean up old slide
+                oldSlide.classList.remove(transitionClass);
+                
+                // Show new slide
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+                
+                updateUI();
+            }, 300);
+        }
+        
+        function nextSlide() {
+            const nextButton = document.getElementById('nextButton');
+            nextButton.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                nextButton.style.transform = 'scale(1)';
+                showSlide(currentSlide + 1);
+            }, 150);
+        }
+        
+        function updateUI() {
+            // Update progress bar
+            const progressBar = document.getElementById('progressBar');
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+            
+            // Update slide counter
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Update button text
+            const nextIndex = (currentSlide + 1) % totalSlides;
+            document.getElementById('nextButton').textContent = buttonTexts[nextIndex];
+        }
+        
+        // Create floating hearts
+        function createHeart() {
+            const hearts = ['💖', '💕', '💞', '💝', '🌹', '✨', '💫'];
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+            document.getElementById('heartsBackground').appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, 8000);
+        }
+        
+        // Touch/swipe support
+        let startX = 0, startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const diffX = startX - endX;
+            const diffY = startY - endY;
+            
+            // Only trigger if horizontal swipe is more significant than vertical
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    nextSlide();
+                }
+            }
+        });
+        
+        // Auto-advance slides - REMOVED
+        // setInterval(() => {
+        //     nextSlide();
+        // }, 12000);
+        
+        // Initialize
+        createTimelineDots();
+        updateUI();
+        
+        // Create hearts periodically
+        setInterval(createHeart, 2000);
+        createHeart(); // Initial heart
+    </script>
+</body>
+</html>
